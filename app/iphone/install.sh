@@ -12,7 +12,7 @@ phone=$(python3 phone.py $list) || exit 1
 echo "Building. The first time takes a few minutes."
 xcodebuild -project Askflash.xcodeproj -scheme Askflash -configuration Release -destination "id=$phone" -derivedDataPath build \
  -allowProvisioningUpdates -allowProvisioningDeviceRegistration build > build/iphone.log 2>&1 \
- || { grep -E 'error:|requires' build/iphone.log | sort -u | cut -c1-300 | head -12; echo "All details: app/companion/build/iphone.log"; exit 1 }
+ || { grep -E 'error:|requires' build/iphone.log | sort -u | cut -c1-300 | head -12; echo "All details: app/iphone/build/iphone.log"; exit 1 }
 xcrun devicectl device install app --device "$phone" build/Build/Products/Release-iphoneos/Askflash.app > build/install.log 2>&1 \
  || { grep -iE 'error|reason' build/install.log | cut -c1-300 | head -8; exit 1 }
 echo "Askflash is on the iPhone"

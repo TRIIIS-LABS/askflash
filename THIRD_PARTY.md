@@ -10,7 +10,7 @@
 
 **The ready-made firmware** in `firmware/prebuilt/` also contains [ESP-IDF 5.4.2](https://github.com/espressif/esp-idf) by Espressif with FreeRTOS, lwIP, Mbed TLS, wpa_supplicant and other libraries, and [esp_lcd_sh8601 2.0.1](https://components.espressif.com/components/espressif/esp_lcd_sh8601). All their notices are in [NOTICES.txt](firmware/prebuilt/NOTICES.txt). Pass that file on together with the firmware.
 
-The iPhone app shows the Lua and Inter notices from `app/companion/Askflash/Credits.txt`. It uses no other packages.
+The iPhone app shows the Lua and Inter notices from `app/iphone/Askflash/Credits.txt`. It uses no other packages.
 
 ## Downloaded during setup, not included here
 

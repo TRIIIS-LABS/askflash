@@ -42,7 +42,7 @@ for engine check in claude 'auth status' codex 'login status'; do
 done
 
 port=$(plutil -extract port raw "$private/studio.json" 2> /dev/null) || port=""
-if [[ ! -f $root/app/studio/build/libaskflash.dylib || ! -d $root/app/studio/Askflash.app || ! -x $root/app/studio/.venv/bin/python3 ]]; then row 5 "Mac helper" todo "not set up"
+if [[ ! -f $root/app/mac/build/libaskflash.dylib || ! -d $root/app/mac/Askflash.app || ! -x $root/app/mac/.venv/bin/python3 ]]; then row 5 "Mac helper" todo "not set up"
 elif [[ -z "$port" || "$(curl -s -m 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:$port/status)" != 401 ]]; then row 5 "Mac helper" todo "set up, not running"
 else row 5 "Mac helper" ok "running"; fi
 
@@ -53,8 +53,8 @@ elif [[ ! -x $root/firmware/.venv/bin/python3 ]]; then row 6 "Board on Wi-Fi" "?
 elif $root/firmware/.venv/bin/python3 -B $root/firmware/tools/board.py info > /dev/null 2>&1; then row 6 "Board on Wi-Fi" ok "answers"
 else row 6 "Board on Wi-Fi" todo "was set up, does not answer now"; fi
 
-[[ -f $root/app/companion/Local.xcconfig ]] && row 7 "App signing" ok "" || row 7 "App signing" todo ""
-[[ -d $root/app/companion/build/Build/Products/Release-iphoneos/Askflash.app ]] && row 7 "App for iPhone" ok "built" || row 7 "App for iPhone" todo ""
+[[ -f $root/app/iphone/Local.xcconfig ]] && row 7 "App signing" ok "" || row 7 "App signing" todo ""
+[[ -d $root/app/iphone/build/Build/Products/Release-iphoneos/Askflash.app ]] && row 7 "App for iPhone" ok "built" || row 7 "App for iPhone" todo ""
 [[ -f "$private/phone.json" ]] && row 8 "iPhone connected" ok "" || row 8 "iPhone connected" todo ""
 
 models=("$HOME"/.cache/whisper-cpp/ggml-(large-v3-turbo-q5_0|small.en).bin(N))

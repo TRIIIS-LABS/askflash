@@ -33,13 +33,13 @@ If you have the device, [set up its board](../firmware/README.md#put-it-on-the-b
    mkdir -p ~/Applications && cd ~/Applications
    git clone https://github.com/TRIIIS-LABS/askflash.git
    cd askflash
-   zsh app/studio/setup.sh
+   zsh app/mac/setup.sh
    ```
 
 3. Start the helper. It must stay open while you use the app.
 
    ```sh
-   open app/studio/Askflash.app
+   open app/mac/Askflash.app
    ```
 
    If macOS asks whether Python may accept connections, allow it. That is how the iPhone reaches the helper.
@@ -47,23 +47,23 @@ If you have the device, [set up its board](../firmware/README.md#put-it-on-the-b
 4. Tell Xcode who you are. Open Xcode, then Settings, Accounts, and add your Apple account. Then:
 
    ```sh
-   zsh app/companion/sign.sh
+   zsh app/iphone/sign.sh
    ```
 
-   It finds your team and gives the app a name of its own, both in `app/companion/Local.xcconfig`. To choose them yourself, copy `Local.xcconfig.example` to that name and edit it.
+   It finds your team and gives the app a name of its own, both in `app/iphone/Local.xcconfig`. To choose them yourself, copy `Local.xcconfig.example` to that name and edit it.
 
 5. Put the app on your iPhone. Connect it by cable, unlock it and tap Trust.
 
    ```sh
-   zsh app/companion/install.sh
+   zsh app/iphone/install.sh
    ```
 
-   Or open `app/companion/Askflash.xcodeproj`, choose your iPhone at the top and press Run. The first time, the iPhone asks for two things in Settings: Developer Mode under Privacy & Security, and with a free account also to trust you under General, VPN & Device Management.
+   Or open `app/iphone/Askflash.xcodeproj`, choose your iPhone at the top and press Run. The first time, the iPhone asks for two things in Settings: Developer Mode under Privacy & Security, and with a free account also to trust you under General, VPN & Device Management.
 
 6. Connect the phone to your Mac.
 
    ```sh
-   open "app/studio/Connect iPhone.app"
+   open "app/mac/Connect iPhone.app"
    ```
 
    A code opens in your browser. Scan it with the iPhone's camera and open the link in Askflash. This also gives the phone the key to your device.
@@ -125,7 +125,7 @@ The helper writes to `studio.log` in `~/Library/Application Support/Askflash`. E
 
 **"Speech recognition is not available right now".** Whisper or its model is missing. See [Speech](#speech), or type.
 
-**Xcode says "Signing for Askflash requires a development team".** Run `zsh app/companion/sign.sh`, or choose a team under Signing & Capabilities.
+**Xcode says "Signing for Askflash requires a development team".** Run `zsh app/iphone/sign.sh`, or choose a team under Signing & Capabilities.
 
 **The app stopped opening after a week.** That is the limit of free Apple accounts. Run `install.sh` again.
 
@@ -149,7 +149,7 @@ The helper writes to `studio.log` in `~/Library/Application Support/Askflash`. E
 **The connections.**
 
 - The helper only opens to your network after you use Connect iPhone. One phone at a time, with its own key, over an encrypted connection to exactly this Mac.
-- To close it again, run `app/studio/.venv/bin/python3 app/studio/phone.py off`.
+- To close it again, run `app/mac/.venv/bin/python3 app/mac/phone.py off`.
 - Use it at home, not on public Wi-Fi, and don't open its port to the internet.
 - The keys are in `~/Library/Application Support/Askflash`, readable by your Mac account only, and in the iPhone's Keychain.
 - Programs run in a closed box, on the phone and on the device. They have no files and no network.
@@ -163,8 +163,8 @@ Everyone needs their own Claude or Codex login. Read their terms before you buil
 ```sh
 cd ~/Applications/askflash
 git pull
-zsh app/studio/setup.sh
-zsh app/companion/install.sh
+zsh app/mac/setup.sh
+zsh app/iphone/install.sh
 ```
 
 Quit Askflash on your Mac before this and open it again afterwards. If the firmware changed too, run `zsh firmware/flash.sh update` with the board connected.
@@ -173,13 +173,13 @@ Quit Askflash on your Mac before this and open it again afterwards. If the firmw
 
 | | |
 | --- | --- |
-| `companion/` | The iPhone app, in SwiftUI |
-| `studio/` | The Mac helper, in Python. `guide.md` is what the AI reads about making a device |
+| `iphone/` | The iPhone app, in SwiftUI |
+| `mac/` | The Mac helper, in Python. `guide.md` is what the AI reads about making a device |
 | [`../runtime/`](../runtime/README.md) | Runs the programs, here and on the board |
 
 [PROTOCOL.md](../runtime/PROTOCOL.md) explains how the app, the Mac and the board talk to each other, if you want to connect something else.
 
-To try the app in the iPhone simulator, open Askflash on your Mac once, start a simulator and run `zsh app/companion/Tests/simulator.sh booted`. Don't share the app it makes, because your keys are inside.
+To try the app in the iPhone simulator, open Askflash on your Mac once, start a simulator and run `zsh app/iphone/Tests/simulator.sh booted`. Don't share the app it makes, because your keys are inside.
 
 ## Licence
 

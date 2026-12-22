@@ -5,8 +5,8 @@ cd "${0:A:h}"
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
 mkdir "$t/icon.iconset"
 for s in 16 32 128 256 512; do
- sips -z $s $s ../companion/Askflash/Assets.xcassets/AppIcon.appiconset/Mark.png --out "$t/icon.iconset/icon_${s}x$s.png" > /dev/null
- sips -z $((s*2)) $((s*2)) ../companion/Askflash/Assets.xcassets/AppIcon.appiconset/Mark.png --out "$t/icon.iconset/icon_${s}x$s@2x.png" > /dev/null
+ sips -z $s $s ../iphone/Askflash/Assets.xcassets/AppIcon.appiconset/Mark.png --out "$t/icon.iconset/icon_${s}x$s.png" > /dev/null
+ sips -z $((s*2)) $((s*2)) ../iphone/Askflash/Assets.xcassets/AppIcon.appiconset/Mark.png --out "$t/icon.iconset/icon_${s}x$s@2x.png" > /dev/null
 done
 iconutil -c icns "$t/icon.iconset" -o "$t/icon.icns"
 make() {  # name, bundle id, stay open?

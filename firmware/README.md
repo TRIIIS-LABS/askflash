@@ -57,7 +57,7 @@ Now set up [the app](../app/README.md). It finds the board by itself on the same
 | Save a picture of the screen | `firmware/.venv/bin/python3 -m pip install Pillow`, then `firmware/.venv/bin/python3 firmware/tools/frame.py picture.png` |
 | Wipe it before you give it away | `zsh firmware/flash.sh install --erase` |
 
-What a program can do is described in [guide.md](../app/studio/guide.md).
+What a program can do is described in [guide.md](../app/mac/guide.md).
 
 ## Build it yourself
 

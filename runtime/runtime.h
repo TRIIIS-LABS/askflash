@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-// One program: Lua source plus its images, as packed by studio/bundle.py.
+// One program: Lua source plus its images, as packed by app/mac/bundle.py.
 // The caller keeps `data` alive until af_destroy.
 typedef struct FlashVM FlashVM;
 FlashVM *af_open(const void *data, size_t size, uint32_t seed);

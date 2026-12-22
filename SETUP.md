@@ -11,7 +11,7 @@ What it becomes: an iPhone app, a small helper on this Mac, and, if they have th
 - Never ask for a Wi-Fi password, an API key, a login, a code or a PIN in the chat. If they start to tell you one, stop them.
 - Where a secret is needed, give them the exact line to run in **their own Terminal window** (not in your chat) and wait until they say it worked.
 - Never open, print, copy or search the files in `~/Library/Application Support/Askflash`. The files ending in `.log` are the only exception. The scripts here use the others without showing them.
-- `app/companion/Local.xcconfig` holds their Apple team ID. Don't show it.
+- `app/iphone/Local.xcconfig` holds their Apple team ID. Don't show it.
 
 **Ask first, every time, before you**
 
@@ -98,8 +98,8 @@ If the status says ok for one of them, go on. Otherwise ask, then:
 ## 5. The helper on the Mac
 
 ```sh
-zsh app/studio/setup.sh
-open app/studio/Askflash.app
+zsh app/mac/setup.sh
+open app/mac/Askflash.app
 ```
 
 The first line gets two Python packages into this folder and builds the rest. Say before the second line: "macOS may ask whether Askflash or Python may accept connections or find devices on your network. Please allow it. That is how your iPhone reaches this Mac." It shows up in the Dock with the Askflash star and has no window. It must be open whenever they use the app.
@@ -188,8 +188,8 @@ They can unplug it from the Mac now, but without a battery it needs USB-C power 
 **The person first:** connect the iPhone by cable, unlock it, tap Trust.
 
 ```sh
-zsh app/companion/sign.sh
-zsh app/companion/install.sh
+zsh app/iphone/sign.sh
+zsh app/iphone/install.sh
 ```
 
 `sign.sh` finds their team in Xcode and gives the app its own name. If it lists several teams, read out the names and let them choose, then run it again with that ID. `install.sh` builds the app and puts it on the iPhone, which takes a few minutes the first time.
@@ -204,14 +204,14 @@ Say before: "Your Mac may ask for its password to use the signing key. Type it i
 - "Developer Mode": on the iPhone under Settings, Privacy & Security, Developer Mode at the bottom. It only shows up after the iPhone was connected to a Mac with Xcode. The iPhone restarts and asks once more.
 - The iPhone says "Untrusted Developer" when they open the app: Settings, General, VPN & Device Management, tap their Apple account, Trust.
 - "Failed Registering Bundle Identifier" or "No profiles": check that their account in Xcode has no message waiting, then run it again.
-- Anything else: do it in Xcode, which explains problems better. `open app/companion/Askflash.xcodeproj`, choose the iPhone at the top, press the play button.
+- Anything else: do it in Xcode, which explains problems better. `open app/iphone/Askflash.xcodeproj`, choose the iPhone at the top, press the play button.
 
 ## 8. Connect the iPhone to this Mac
 
 Both on the same Wi-Fi. The helper from step 5 must be running.
 
 ```sh
-open "app/studio/Connect iPhone.app"
+open "app/mac/Connect iPhone.app"
 ```
 
 A code opens in the browser. **The person** scans it with the iPhone's camera, opens it in Askflash and allows the local network. Don't look at the code, screenshot it or open its page yourself. It works once, for ten minutes.
@@ -266,7 +266,7 @@ No printer? A printing service or a library can print the same file.
 Run the status once more. Then tell them, in a few sentences:
 
 - what works now, and what is still open
-- that Askflash must be open on the Mac, and the Mac awake, when they build something. It is in the folder `Applications` in their home folder, under `askflash/app/studio`. Offer to open that folder so they can drag Askflash to the Dock
+- that Askflash must be open on the Mac, and the Mac awake, when they build something. It is in the folder `Applications` in their home folder, under `askflash/app/mac`. Offer to open that folder so they can drag Askflash to the Dock
 - that everything they build is kept in `~/Askflash`
 - that they can delete the copy in Downloads
 - with a free Apple account: after 7 days, connect the iPhone and ask you to put the app on again
@@ -276,8 +276,8 @@ Run the status once more. Then tell them, in a few sentences:
 | They want | Do |
 | --- | --- |
 | A newer version | Ask them to quit Askflash and download the new zip. Copy it over the old folder with `ditto NEW ~/Applications/askflash`, which keeps their settings. Then steps 5 and 7, and `zsh firmware/flash.sh update` for the board |
-| The app again after 7 days | `zsh app/companion/install.sh` |
+| The app again after 7 days | `zsh app/iphone/install.sh` |
 | Another Wi-Fi | "Give it their Wi-Fi" in step 6, then step 8 |
-| To stop phones reaching the Mac | `app/studio/.venv/bin/python3 app/studio/phone.py off` |
+| To stop phones reaching the Mac | `app/mac/.venv/bin/python3 app/mac/phone.py off` |
 | To give the board away | Ask first, then `zsh firmware/flash.sh install --erase`. It removes their Wi-Fi password and key |
 | To remove everything | Quit Askflash. **They** decide about each: `~/Applications/askflash`, the devices in `~/Askflash`, and the keys in `~/Library/Application Support/Askflash`. Delete the app on the iPhone |

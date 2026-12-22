@@ -83,7 +83,7 @@ The board does not compare the program with the one it already has. Sending the 
 
 ## The program file
 
-`app/studio/bundle.py` writes it and `runtime.cpp` reads it.
+`app/mac/bundle.py` writes it and `runtime.cpp` reads it.
 
 ```
 4 bytes        "AFB1"
@@ -99,7 +99,7 @@ then           the data, each entry filled up to a multiple of 4 bytes
 
 The first entry is `main.lua`, at most 64 KB. A solid image is RGB565, little-endian, row by row. An image with transparency is the same followed by one byte per pixel, 0 clear to 255 solid. Images are at most 2048 pixels on a side.
 
-What a program can call is described in [app/studio/guide.md](../app/studio/guide.md).
+What a program can call is described in [app/mac/guide.md](../app/mac/guide.md).
 
 ### Limits while it runs
 
@@ -115,7 +115,7 @@ A program has no access to files, the network, the Wi-Fi password or the key.
 
 ## iPhone and Mac helper
 
-The helper in `app/studio` listens in two places:
+The helper in `app/mac` listens in two places:
 
 - `127.0.0.1:19480`, for programs on the same Mac. The token is in `~/Library/Application Support/Askflash/studio.json`.
 - Port 19481 on your network, for one iPhone. It opens when you run Connect iPhone and only takes connections from private addresses.

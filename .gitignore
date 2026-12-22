@@ -9,8 +9,8 @@ xcuserdata/
 *.ipa
 /dist/
 
-# Made on your Mac by app/studio/setup.sh
-/app/studio/*.app
+# Made on your Mac by app/mac/setup.sh
+/app/mac/*.app
 
 # ESP-IDF
 /firmware/managed_components/

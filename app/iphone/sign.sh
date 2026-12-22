@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Makes companion/Local.xcconfig, which tells Xcode who signs the app. Needs an Apple account in Xcode.
+# Makes app/iphone/Local.xcconfig, which tells Xcode who signs the app. Needs an Apple account in Xcode.
 # sign.sh            uses your team if there is only one, else lists them
 # sign.sh TEAMID     uses that team
 set -eu
@@ -13,7 +13,7 @@ teams = {t["teamID"]: t for account in plistlib.loads(sys.stdin.buffer.read()).g
 if not teams: sys.exit("No Apple account in Xcode yet. Open Xcode, then Settings, Accounts, and add yours. Wait until your team shows up there.")
 if not wanted and len(teams) == 1: wanted = next(iter(teams))
 if wanted not in teams:
-    print("Choose one and run: zsh app/companion/sign.sh TEAMID")
+    print("Choose one and run: zsh app/iphone/sign.sh TEAMID")
     for ident, t in teams.items(): print(" ", ident, t["teamName"], "(free, the app runs for 7 days)" if t.get("isFreeProvisioningTeam") else "")
     sys.exit(2)
 # Keep the name, because a new one would be a second app on the iPhone.
