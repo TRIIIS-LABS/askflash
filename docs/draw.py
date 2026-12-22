@@ -18,7 +18,7 @@ def pack(s,path,a,b,color=YELLOW):
     e=.012;s.out.append(f'<g opacity="0"><circle r="17" fill="{color}" stroke="{INK}" stroke-width="4"/><animateMotion path="{path}" keyPoints="0;0;1;1" keyTimes="0;{a};{b};1" calcMode="linear" dur="{T}s" repeatCount="indefinite"/>'+anim('opacity',[0,0,1,1,0,0],[0,a,round(a+e,3),round(b-e,3),b,1],T)+'</g>')
 T=8
 def how(path):
-    s=Sheet(1200,580,'How it works. You talk to the iPhone app. It sends the recording to the helper on your Mac. The helper asks your own Claude or Codex to write a small program. The app shows it first and then sends it to the Askflash over Wi-Fi')
+    s=Sheet(1200,580,'How it works. You talk to the iPhone app. It sends the recording to the helper on your Mac. The helper asks your own AI, such as Claude or Codex, to write a small program. The app shows it first and then sends it to the Askflash over Wi-Fi')
     y=220
     def arrow(x0,x1,yy,text,below=False):
         s.line(x0,yy,x1+(-12 if x1>x0 else 12),yy,INK,5);s.tip(x1,yy,0 if x1>x0 else math.pi,22)
@@ -30,17 +30,17 @@ def how(path):
         a=.2+i*.07;s.out.append(f'<rect x="777" y="{y-58+i*25}" width="{w}" height="11" rx="5" fill="{YELLOW if i==2 else LINE}">'+anim('width',[w,w,0,0,w,w],[0,.16,.18,round(a,3),round(a+.06,3),1],T)+'</rect>')
     arrow(541,738,y-34,['your voice']);arrow(738,541,y+22,['small program'],True);arrow(399,266,y,['over your','Wi-Fi'])
     s.out.append(f'<path d="M860 {y+96}V{y+172}" stroke="{INK}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12" fill="none"><animate attributeName="stroke-dashoffset" from="14" to="0" dur=".7s" repeatCount="indefinite"/></path>')
-    s.rect(690,y+180,340,66,33,YELLOW,INK,4);s.text(860,y+213,'Your Claude or Codex',26)
+    s.rect(690,y+180,340,66,33,YELLOW,INK,4);s.text(860,y+213,'Your own AI',26)
     for x,rows in ((160,['Askflash','runs the program']),(470,['iPhone app','shows it to you first'])):s.lines(x,y+172,rows,28,'middle')
     s.lines(1010,y-40,['Your Mac','the helper','runs here'],28);s.text(600,540,'No Askflash server and no Askflash account. You use your own.',24,color=GRAY)
     pack(s,f'M548 {y-34}H722',.04,.17);pack(s,f'M730 {y+22}H557',.52,.65);pack(s,f'M392 {y}H282',.74,.86)
     s.save(path)
 def setup(path):
     D=11;rows=['Looks at what is already on your Mac','Sets up the Askflash helper','Puts the software on the round screen','Puts the app on your iPhone','Connects them all']
-    s=Sheet(1200,560,'What your AI does after you paste the line: '+', '.join(r[0].lower()+r[1:] for r in rows)+'. Then you say what you want.')
+    s=Sheet(1200,560,'What your AI does after you paste the prompt: '+', '.join(r[0].lower()+r[1:] for r in rows)+'. Then you say what you want.')
     s.rect(60,46,1080,468,34,INK,'none',0)
     for i in range(3):s.circle(104+i*30,86,8,'#5c5e62','none',0)
-    s.text(600,87,'Claude does the rest',24,color='#b9bbbf')
+    s.text(600,87,'Your AI does the rest',24,color='#b9bbbf')
     for i,r in enumerate(rows):
         yy=156+i*56;a=round(.05+i*.13,3);b=round(a+.10,3)
         s.out.append('<g opacity="1">'+anim('opacity',[0,0,1,1],[0,a,round(a+.015,3),1],D));s.text(170,yy,r,30,'start','#ffffff')
