@@ -22,4 +22,4 @@ Files that are not needed (`lua.c`, `luac.c`, and the io, os, package, coroutine
 
 ## Licences
 
-Lua is MIT licensed, see [LUA-LICENSE.txt](LUA-LICENSE.txt). `font.inc` is made from Inter and stays under the SIL Open Font License, see [Inter-OFL.txt](Inter-OFL.txt). The rest is under the [MIT licence](../LICENSE).
+Lua is MIT licensed, see [LUA-LICENSE.txt](LUA-LICENSE.txt). `font.inc` is made from Inter and stays under the SIL Open Font License, see [Inter-OFL.txt](Inter-OFL.txt). The rest is under [Apache 2.0](../LICENSE), except the Askflash star in `draw.h`, which has [its own terms](../LICENSE).

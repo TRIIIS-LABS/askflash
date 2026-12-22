@@ -183,4 +183,4 @@ To try the app in the iPhone simulator, open Askflash on your Mac once, start a 
 
 ## Licence
 
-[MIT](../LICENSE). Parts made by others keep their own licences, listed in [THIRD_PARTY.md](../THIRD_PARTY.md).
+[Apache 2.0](../LICENSE), also for your own products. The name Askflash, the star and the icon have [their own terms](../LICENSE): use them as they are, but give a product of your own its own. Parts made by others keep their own licences, listed in [THIRD_PARTY.md](../THIRD_PARTY.md).

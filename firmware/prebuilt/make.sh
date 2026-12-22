@@ -21,8 +21,8 @@ c=$IDF_PATH/components
 { cat <<'N'
 Licences of the software inside the ready-made firmware in this folder.
 
-Askflash itself is under the MIT licence, Copyright (c) 2026 TRIIIS LABS and contributors.
-See LICENSE in the main folder.
+Askflash itself is under the Apache License 2.0, reproduced below. The name Askflash and the star have their own terms.
+Copyright 2026 TRIIIS LABS and contributors. See LICENSE in the main folder.
 
 The compiler's own libraries (libgcc and libstdc++, from GCC 14.2.0) are used under the GCC Runtime
 Library Exception 3.1, which allows them in programs under any licence: https://www.gnu.org/licenses/gcc-exception-3.1.html
@@ -60,7 +60,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVE
 POSSIBILITY OF SUCH DAMAGE.
 N
 )
-notice "Xtensa processor support, Copyright (C) Tensilica Inc. MIT licence" =(sed -n '/^Permission is hereby granted/,/SOFTWARE\.$/p' $here/../../LICENSE)
+notice "Xtensa processor support, Copyright (C) Tensilica Inc. MIT licence" =(sed -n '/Permission is hereby granted/,/SOFTWARE\.$/s/^ \* \{0,1\}//p' $c/xtensa/include/xtensa/xtruntime.h)
 notice "Newlib" $c/newlib/COPYING.NEWLIB
 } > NOTICES.txt
 cat > BUILD.txt <<N

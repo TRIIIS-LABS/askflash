@@ -132,4 +132,4 @@ Nobody outside this project has checked the security.
 
 ## Licence
 
-The code is under the [MIT licence](../LICENSE). Parts made by others keep their own licences, listed in [THIRD_PARTY.md](../THIRD_PARTY.md) and, for the ready-made files, in [NOTICES.txt](prebuilt/NOTICES.txt).
+[Apache 2.0](../LICENSE), also for your own products. The name Askflash, the star and the icon have [their own terms](../LICENSE): use them as they are, but give a product of your own its own. Parts made by others keep their own licences, listed in [THIRD_PARTY.md](../THIRD_PARTY.md) and, for the ready-made files, in [NOTICES.txt](prebuilt/NOTICES.txt).

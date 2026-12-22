@@ -1,4 +1,8 @@
-Askflash graphics and runtime
+Askflash
+
+Copyright 2026 TRIIIS LABS and contributors. Licensed under the Apache License, Version 2.0. The name Askflash, the star and the icon have their own terms. Both are in the file LICENSE at github.com/TRIIIS-LABS/askflash.
+
+Graphics and runtime
 
 The device picture, the star, the listening colors and the reveal come from the Askflash website, askflash.now.
 

@@ -133,4 +133,6 @@ It assumes the I2C and UART sockets are gone.
 
 ## Licence
 
-See [LICENSE](LICENSE). The board, its 3D model, drawings and photos belong to Waveshare and are not included here.
+The case, print files, drawings and Python files: [Apache 2.0](../LICENSE), also for your own products. The name Askflash, the star and the icon have [their own terms](../LICENSE): use them as they are, but give a product of your own its own. The star is `MARK` in `case.py`.
+
+The board, its 3D model, drawings and photos belong to Waveshare and are not included here.

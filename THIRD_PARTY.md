@@ -1,5 +1,7 @@
 # Made by others
 
+Our own work is under the [Askflash licence](LICENSE). These parts are not ours and keep their own.
+
 | What | Where | Licence |
 | --- | --- | --- |
 | [Lua 5.4.8](https://www.lua.org), © 1994-2025 Lua.org, PUC-Rio. Four files changed, [see here](runtime/README.md#changes-to-lua) | `runtime/lua/` | [MIT](runtime/LUA-LICENSE.txt) |

@@ -1,8 +1,10 @@
 # Setting up Askflash
 
-This guide is for you, the AI. A person has asked you to set up Askflash on their Mac. You do the work. They only do what needs their hands, their eyes or their passwords.
+This guide is for you, the AI. A person has asked you to set up Askflash on their Mac. You do the work. They only do what needs their hands, their eyes or their passwords. It makes no difference which AI you are.
 
-What it becomes: an iPhone app, a small helper on this Mac, and, if they have the parts, a round touchscreen for the back of a phone. They say what the screen should be, and their own Claude or Codex builds it.
+**Can you run commands on this person's Mac?** If not, for example in a web chat or a phone app, say so now and stop. Tell them to paste the same text into an AI app that works on their Mac and may run commands there, such as Claude Code or Codex.
+
+What it becomes: an iPhone app, a small helper on this Mac, and, if they have the parts, a round touchscreen for the back of a phone. They say what the screen should be, and the `claude` or `codex` command on this Mac builds it, on their own plan.
 
 ## Rules
 
@@ -17,7 +19,7 @@ What it becomes: an iPhone app, a small helper on this Mac, and, if they have th
 
 - erase a board
 - install software or download something large (say what and how big)
-- build a device with their Claude or Codex, because it uses their plan
+- build a device, because that uses their Claude or Codex plan
 
 **Never** turn off a sandbox, Gatekeeper, the firewall or another security setting for good, remove quarantine marks, or run anything with `sudo`. If your own sandbox blocks one of these commands, ask the person to allow that one command.
 
@@ -31,7 +33,7 @@ Commands below run from the folder with SETUP.md, from step 2 on normally `~/App
 
 ## 1. Look around
 
-You were probably started in the home folder, and this guide lies in Downloads. That is fine for now. If macOS asks whether Terminal may open Downloads, they allow it.
+You were probably started somewhere else, such as the home folder, and this guide lies in Downloads. That is fine for now. If macOS asks whether Terminal or your app may open Downloads, they allow it.
 
 **Is this the fresh download?** If Downloads already had an `askflash` folder or an older zip before, old and new files may be mixed now. Then unpack the newest zip once more into an empty folder and use that one. After downloading twice, its name may have a number in it. Leave the old things alone, because the person may still want them.
 
@@ -45,7 +47,7 @@ Now look, from the folder with this guide:
 zsh scripts/status.sh
 ```
 
-It changes nothing, shows no secrets and prints one line for each step. `ok` is done, `todo` is open, `-` is optional. If you can't run commands in this session, tell the person that you need Claude Code or Codex on their Mac with permission to run commands.
+It changes nothing, shows no secrets and prints one line for each step. `ok` is done, `todo` is open, `-` is optional.
 
 **If "Folder" says todo:** macOS guards Downloads, Desktop, Documents and iCloud Drive, and the helper has to stay in one place. Copy this folder once:
 
@@ -66,7 +68,7 @@ Ask these in one short message, and only what the status doesn't already tell yo
 
 1. Do you have the round screen, the Waveshare ESP32-S3-Touch-AMOLED-1.43? The app also works without it: you build things and play with them on the iPhone.
 2. Do you want the 3D-printed case, now or later?
-3. Only if both Claude and Codex, or neither, are signed in: which one do you want to use? Claude Code needs a paid Claude plan. Codex needs a ChatGPT plan that includes it.
+3. Only if the status shows both Claude and Codex signed in, or neither: which of the two should build your devices? Claude Code needs a paid Claude plan. Codex needs a ChatGPT plan that includes it.
 
 Also tell them what they need: an iPhone with iOS 26 or newer, its cable, and an Apple account. With a free Apple account the app stops after 7 days and has to be installed again.
 
@@ -90,9 +92,9 @@ Apple's free program for making iPhone apps. It also brings the Python and the c
 - The App Store says their macOS is too old: they update macOS first.
 - Later, "iOS … is not installed" in a build: ask first, then `xcodebuild -downloadPlatform iOS`. It is several gigabytes.
 
-## 4. Claude or Codex
+## 4. The builder: Claude or Codex
 
-The helper starts `claude` or `codex` by itself, so at least one must be installed as a command and signed in. The Claude or Codex desktop app alone is not enough.
+Later the helper builds the devices, not you. For that it starts the `claude` or the `codex` command by itself, so at least one of them must be installed and signed in on this Mac, whichever AI you are. A desktop app alone is not enough.
 
 If the status says ok for one of them, go on. Otherwise ask, then:
 
