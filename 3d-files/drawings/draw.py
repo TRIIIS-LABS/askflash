@@ -1,4 +1,4 @@
-"""Make every drawing in this folder and docs/how-it-works.svg. Sizes come from case.py, so the drawings follow the case.
+"""Make every drawing in this folder. Sizes come from case.py, so the drawings follow the case.
 
     python drawings/draw.py
 """
@@ -229,31 +229,6 @@ def sockets_view():
     s.save(here / 'sockets.svg')
 
 
-def how_view(path):
-    s = Sheet(1200, 580, 'How it works. You talk to the iPhone app. It sends the recording to the helper on your Mac. The helper asks your own Claude or Codex to write a small program. The app shows it first and then sends it to the Askflash over Wi-Fi')
-    y = 220
-
-    def arrow(x0, x1, yy, text, below=False, dash=None):
-        s.line(x0, yy, x1 + (-12 if x1 > x0 else 12), yy, INK, 5, dash); s.tip(x1, yy, 0 if x1 > x0 else math.pi, 22)
-        for i, row in enumerate(text): s.text((x0 + x1) / 2, yy + (34 + i * 28 if below else -34 - (len(text) - 1 - i) * 28), row, 22)
-    # Askflash
-    s.circle(160, y, 98, WHITE, width=5); s.circle(160, y, 78, INK, 'none', 0); star(s, 160, y, 3.7)
-    # iPhone
-    s.rect(405, y - 125, 130, 250, 26, INK, INK, 5); s.rect(415, y - 115, 110, 230, 18, WHITE, 'none', 0); s.circle(470, y - 20, 34, INK, 'none', 0); star(s, 470, y - 20, 1.7); s.rect(432, y + 56, 76, 28, 14, YELLOW, 'none', 0)
-    # Mac
-    s.rect(745, y - 90, 230, 150, 14, INK, INK, 5); s.rect(757, y - 78, 206, 126, 6, WHITE, 'none', 0); s.path(f'M728 {y + 66}H992L978 {y + 88}H742Z', fill=INK)
-    for i, w in enumerate((120, 84, 148, 60)): s.rect(777, y - 58 + i * 25, w, 11, 5, YELLOW if i == 2 else LINE, 'none', 0)
-    arrow(541, 738, y - 34, ['your voice']); arrow(738, 541, y + 22, ['small program'], True)
-    arrow(399, 266, y, ['over your', 'Wi-Fi'])
-    # Claude or Codex
-    s.line(860, y + 96, 860, y + 172, INK, 5, '2 12'); s.rect(690, y + 180, 340, 66, 33, YELLOW, INK, 4); s.text(860, y + 213, 'Your Claude or Codex', 26)
-    for x, rows in ((160, ['Askflash', 'runs the program']), (470, ['iPhone app', 'shows it to you first'])): s.lines(x, y + 172, rows, 28, 'middle')
-    s.lines(1010, y - 40, ['Your Mac', 'the helper', 'runs here'], 28)
-    s.text(600, 540, 'No Askflash server and no Askflash account. You use your own.', 24, color=GRAY)
-    s.save(path)
-
-
 if __name__ == '__main__':
     front_view(); back_view(); side_view(); ring_view(); pocket_view(); exploded_view(); sockets_view()
-    how_view(here.parents[1] / 'docs/how-it-works.svg')
     print('Drawings written')

@@ -9,7 +9,7 @@ What it becomes: an iPhone app, a small helper on this Mac, and, if they have th
 **Secrets stay with the person.**
 
 - Never ask for a Wi-Fi password, an API key, a login, a code or a PIN in the chat. If they start to tell you one, stop them.
-- Where a secret is needed, give them the exact line to run in **their own Terminal window** (not in your chat) and wait until they say it worked.
+- Where a secret is needed, give them the exact line to run in **a new Terminal window** and wait until they say it worked. You may be running in a Terminal window yourself. What they type in yours, you can read, so say clearly: "Click on Terminal, press Command and N, and paste it into the new window, not here." If they talk to you in an app instead: Command and Space, type Terminal, Return.
 - Never open, print, copy or search the files in `~/Library/Application Support/Askflash`. The files ending in `.log` are the only exception. The scripts here use the others without showing them.
 - `app/iphone/Local.xcconfig` holds their Apple team ID. Don't show it.
 
@@ -25,11 +25,21 @@ What it becomes: an iPhone app, a small helper on this Mac, and, if they have th
 
 **Check instead of assuming.** After every step run the check. If something fails twice, look at "If it fails" for that step, then at the matching README (`app/README.md`, `firmware/README.md`, `3d-files/README.md`), then tell the person honestly what is wrong. Don't go on as if it worked.
 
-**You can stop at any time.** All commands here are safe to run again, except erasing a board. To continue later, run the status command from step 1 and start at the first step that isn't done.
+**You can stop at any time.** All commands here are safe to run again, except erasing a board. To continue later, they start you the same way as today. Run the status command from step 1 and go on at the first step that isn't done.
 
-Commands below run from this folder, the one with SETUP.md. Start scripts with `zsh` or `python3` as written, because a zip can lose the marks that let them start by themselves.
+Commands below run from the folder with SETUP.md, from step 2 on normally `~/Applications/askflash`. If each of your commands starts somewhere else, put `cd ~/Applications/askflash && ` in front. Start scripts with `zsh` or `python3` as written, because a zip can lose the marks that let them start by themselves.
 
 ## 1. Look around
+
+You were probably started in the home folder, and this guide lies in Downloads. That is fine for now. If macOS asks whether Terminal may open Downloads, they allow it.
+
+**Is this the fresh download?** If Downloads already had an `askflash` folder or an older zip before, old and new files may be mixed now. Then unpack the newest zip once more into an empty folder and use that one. After downloading twice, its name may have a number in it. Leave the old things alone, because the person may still want them.
+
+```sh
+new=$(mktemp -d ~/Downloads/askflash-new.XXXX) && ditto -x -k ~/Downloads/askflash.zip "$new" && echo "$new/askflash"
+```
+
+Now look, from the folder with this guide:
 
 ```sh
 zsh scripts/status.sh
@@ -37,18 +47,18 @@ zsh scripts/status.sh
 
 It changes nothing, shows no secrets and prints one line for each step. `ok` is done, `todo` is open, `-` is optional. If you can't run commands in this session, tell the person that you need Claude Code or Codex on their Mac with permission to run commands.
 
-**If "Folder" says todo:** macOS guards Downloads, Desktop, Documents and iCloud Drive, and the helper has to stay in one place. Copy this folder once and work in the copy:
+**If "Folder" says todo:** macOS guards Downloads, Desktop, Documents and iCloud Drive, and the helper has to stay in one place. Copy this folder once:
 
 ```sh
 mkdir -p ~/Applications
 [ -e ~/Applications/askflash ] || cp -R "FOLDER WITH SETUP.md" ~/Applications/askflash
 ```
 
-If `~/Applications/askflash` is already there, they started earlier. Continue in that one. Don't put it in `~/askflash`: macOS treats that as the same name as `~/Askflash`, where the devices they build are kept.
+Don't put it in `~/askflash`: macOS treats that as the same name as `~/Askflash`, where the devices they build are kept.
 
-If you were only given the zip, unpack it next to itself first: `ditto -x -k ~/Downloads/askflash.zip ~/Downloads`
+**If `~/Applications/askflash` was already there,** they started earlier. Don't copy over it. Run the status command there too and compare the first lines. If the download has a newer date, tell the person and, after a yes, do "A newer version" at the end of this guide. Otherwise continue in the folder that was there.
 
-**Check:** run the status command in the new folder. "Folder" says ok.
+**Check:** `cd ~/Applications/askflash` and run the status command again. "Folder" says ok. From now on work only there.
 
 ## 2. Ask
 
@@ -89,7 +99,7 @@ If the status says ok for one of them, go on. Otherwise ask, then:
 - **Claude:** `curl -fsSL https://claude.ai/install.sh | bash`, from [Anthropic's page](https://code.claude.com/docs/en/setup).
 - **Codex:** as on [OpenAI's page](https://developers.openai.com/codex/cli).
 
-**The person signs in.** They open a new Terminal window (Command and Space, type Terminal, Return), type `claude` or `codex`, press Return and follow the screen.
+**The person signs in.** They open a new Terminal window, type `claude` or `codex`, press Return and follow the screen. If it says "command not found" right after installing Claude, they type `~/.local/bin/claude`. The helper finds it there too.
 
 **Check:** the status says "signed in".
 
@@ -159,13 +169,13 @@ It takes about a minute. Don't unplug it.
 
 ### Give it their Wi-Fi
 
-**The person does this, in their own Terminal window.** You must not see the password. Give them this line with the real path of this folder:
+**The person does this, in a new Terminal window, never in yours.** You must not see the password. Give them this line with the real path of this folder:
 
 ```sh
 zsh "/REAL/PATH/TO/askflash/firmware/wifi.sh"
 ```
 
-Tell them: "Open Terminal (Command and Space, type Terminal, Return), paste this line and press Return. It asks for the name and password of your Wi-Fi. The password stays invisible while you type. Tell me when it says Done." The Wi-Fi must be 2.4 GHz with a password, not a guest network with a login page.
+Tell them: "Click on Terminal and press Command and N for a new window. Paste this line there, not here, and press Return. It asks for the name and password of your Wi-Fi. The password stays invisible while you type. Tell me when it says Done." The Wi-Fi must be 2.4 GHz with a password, not a guest network with a login page.
 
 **Check**
 
@@ -226,7 +236,7 @@ A code opens in the browser. **The person** scans it with the iPhone's camera, o
 
 Typing always works, and so does the microphone on the iPhone's keyboard. For the app's own "hold to talk" button there are two ways. Both understand English only. Ask which one they want, or skip it.
 
-**On this Mac, free, about 490 MB.** What they say stays at home. It needs [Homebrew](https://brew.sh). If the status says Homebrew no, the person installs it in their own Terminal, because it asks for the Mac password. Then, after a yes:
+**On this Mac, free, about 490 MB.** What they say stays at home. It needs [Homebrew](https://brew.sh). If the status says Homebrew no, the person installs it in a new Terminal window, because it asks for the Mac password. Then, after a yes:
 
 ```sh
 brew install whisper.cpp
@@ -235,7 +245,7 @@ curl -L -o ~/.cache/whisper-cpp/ggml-small.en.bin https://huggingface.co/ggergan
 curl -L -o ~/.cache/whisper-cpp/ggml-silero-v5.1.2.bin https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v5.1.2.bin
 ```
 
-**With ElevenLabs.** Recordings go to that company and cost money. **The person** makes a key at [elevenlabs.io](https://elevenlabs.io/app/settings/api-keys) that may only use Speech to Text, copies it, and runs this in their own Terminal window. It takes the key from the clipboard. They must not paste it here.
+**With ElevenLabs.** Recordings go to that company and cost money. **The person** makes a key at [elevenlabs.io](https://elevenlabs.io/app/settings/api-keys) that may only use Speech to Text, copies it, and runs this in a new Terminal window. It takes the key from the clipboard. They must not paste it here.
 
 ```sh
 (umask 077; pbpaste > ~/Library/Application\ Support/Askflash/elevenlabs.key)
@@ -268,14 +278,15 @@ Run the status once more. Then tell them, in a few sentences:
 - what works now, and what is still open
 - that Askflash must be open on the Mac, and the Mac awake, when they build something. It is in the folder `Applications` in their home folder, under `askflash/app/mac`. Offer to open that folder so they can drag Askflash to the Dock
 - that everything they build is kept in `~/Askflash`
-- that they can delete the copy in Downloads
+- that they can delete what is left in Downloads: the zip and the `askflash` folder
+- that they can start you the same way again, for changes, a newer version or when something is wrong
 - with a free Apple account: after 7 days, connect the iPhone and ask you to put the app on again
 
 ## Later
 
 | They want | Do |
 | --- | --- |
-| A newer version | Ask them to quit Askflash and download the new zip. Copy it over the old folder with `ditto NEW ~/Applications/askflash`, which keeps their settings. Then steps 5 and 7, and `zsh firmware/flash.sh update` for the board |
+| A newer version | Download the new zip and unpack it into an empty folder, as in step 1. Ask them to quit Askflash. Copy it over the old one with `ditto NEW-FOLDER ~/Applications/askflash`, which keeps their settings. Then steps 5 and 7, and `zsh firmware/flash.sh update` for the board |
 | The app again after 7 days | `zsh app/iphone/install.sh` |
 | Another Wi-Fi | "Give it their Wi-Fi" in step 6, then step 8 |
 | To stop phones reaching the Mac | `app/mac/.venv/bin/python3 app/mac/phone.py off` |

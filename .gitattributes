@@ -1,0 +1,2 @@
+# The zip gets the date and number of its commit here
+scripts/version.txt export-subst

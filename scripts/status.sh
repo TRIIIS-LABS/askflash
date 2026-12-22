@@ -1,5 +1,6 @@
 #!/bin/zsh
 # What is set up already? Changes nothing and shows no keys, passwords or accounts. The step numbers are those in SETUP.md.
+setopt extendedglob
 root=${0:A:h:h}
 private="$HOME/Library/Application Support/Askflash"
 row() { printf 'Step %-3s %-17s %-5s %s\n' "$@" }
@@ -11,10 +12,15 @@ inshell() {
 }
 profile=$(plutil -extract claude_profile raw "$private/studio.json" 2> /dev/null) || profile=""
 
+version=$(<$root/scripts/version.txt)
+[[ "$version" == *Format* ]] && version=$(git -C $root log -1 --format='%cs, %h' 2> /dev/null || echo "unknown version")
+echo "Askflash from $version"
 echo "macOS $(sw_vers -productVersion), $(uname -m), $(df -g "$HOME" | awk 'NR==2{print $4}') GB free, Homebrew $([[ -x /opt/homebrew/bin/brew || -x /usr/local/bin/brew ]] && echo yes || echo no)"
 
 case "$root" in
  "$HOME"/Downloads/*|"$HOME"/Desktop/*|"$HOME"/Documents/*|*/Mobile\ Documents/*|*/CloudStorage/*) row 1 Folder todo "$root is not a good place to stay" ;;
+ /private/tmp/*|/private/var/*) row 1 Folder todo "$root is emptied by macOS" ;;
+ (#i)"$HOME"/askflash(|/*)) row 1 Folder todo "$root has the same name as the folder for finished devices" ;;
  *) row 1 Folder ok "$root" ;;
 esac
 
