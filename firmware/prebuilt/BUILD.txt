@@ -1,0 +1,7 @@
+Askflash firmware 1.0 for the Waveshare ESP32-S3-Touch-AMOLED-1.43
+Built with ESP-IDF v5.4.2 (f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0) and GCC 14.2.0
+Same source, same files: build it yourself with make.sh and compare SHA256SUMS.
+
+0x0      bootloader.bin
+0x8000   partition-table.bin
+0x10000  askflash.bin

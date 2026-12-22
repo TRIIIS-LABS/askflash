@@ -1,0 +1,37 @@
+.DS_Store
+__pycache__/
+.venv/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcarchive
+*.ipa
+/dist/
+
+# Made on your Mac by app/studio/setup.sh
+/app/studio/*.app
+
+# ESP-IDF
+/firmware/managed_components/
+/firmware/sdkconfig
+/firmware/sdkconfig.old
+
+# Yours, never to be shared
+Local.xcconfig
+pair.json
+studio.json
+phone.json
+phone.pem
+connect.html
+SimulatorPair.json
+SimulatorStudio.json
+Request.wav
+*.key
+*.log
+# A copy of a board's memory holds the Wi-Fi password and key
+*.bin
+*.elf
+!/firmware/prebuilt/*.bin
+*.gcode
+*.gcode.3mf

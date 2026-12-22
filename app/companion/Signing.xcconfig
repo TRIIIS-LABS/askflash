@@ -1,0 +1,5 @@
+// Leave this file alone. Copy Local.xcconfig.example to Local.xcconfig and put
+// your own team and bundle ID there. Git ignores that file.
+DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = com.example.askflash
+#include? "Local.xcconfig"

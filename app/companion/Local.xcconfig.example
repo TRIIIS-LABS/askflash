@@ -1,0 +1,4 @@
+// Your Apple team ID: ten letters and digits.
+DEVELOPMENT_TEAM = ABCDE12345
+// Any name nobody else uses. Your own domain backwards is the usual choice.
+PRODUCT_BUNDLE_IDENTIFIER = com.yourname.askflash

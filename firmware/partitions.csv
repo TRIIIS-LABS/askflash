@@ -1,0 +1,7 @@
+# Name,   Type, SubType, Offset,  Size, Flags
+# nvs and factory keep their original addresses, so pairing survives this layout.
+nvs,      data, nvs,     ,        0x6000,
+phy_init, data, phy,     ,        0x1000,
+factory,  app,  factory, ,        4096K,
+slot_a,   data, 0x40,    ,        3136K,
+slot_b,   data, 0x40,    ,        3136K,
