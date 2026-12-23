@@ -6,7 +6,7 @@ You can use this part alone, without the iPhone app. Then you write the programs
 
 ## What you need
 
-- A [Waveshare ESP32-S3-Touch-AMOLED-1.43](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.43), the bare board
+- A [Waveshare ESP32-S3-Touch-AMOLED-1.43](https://www.waveshare.com/esp32-s3-touch-amoled-1.43.htm?&aff_id=134369), the bare board (our referral link, we may earn a little if you buy). [Technical page](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.43)
 - A USB-C cable that carries data
 - A Mac with Xcode, or with Apple's command line tools: `xcode-select --install`
 - A 2.4 GHz Wi-Fi network with WPA2 or newer and a password
