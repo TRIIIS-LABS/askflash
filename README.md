@@ -96,7 +96,7 @@ Set up Askflash for me. Find the askflash zip or folder in my Downloads, open it
 | An iPhone | With iOS 26 or newer |
 | Your own AI | Claude Code with a paid Claude plan, or Codex with a ChatGPT plan that includes it |
 | An Apple account | Free works, but then the app has to be installed again every 7 days |
-| The round screen, optional | [Waveshare ESP32-S3-Touch-AMOLED-1.43](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.43), the bare board, and a USB-C cable that carries data |
+| The round screen, optional | [Waveshare ESP32-S3-Touch-AMOLED-1.43](https://www.waveshare.com/esp32-s3-touch-amoled-1.43.htm?&aff_id=134369), the bare board without a case, and a USB-C cable that carries data. This is our referral link, we may earn a little if you buy |
 | The case, optional | A 3D printer or a printing service, five small screws and a magnetic ring. [Parts list](3d-files/README.md#parts) |
 
 **No round screen? Start anyway.** You can build things and play with them on the iPhone.

@@ -10,7 +10,7 @@ Step by step: **[ASSEMBLY.md](ASSEMBLY.md)**
 
 | Part | How many | Notes |
 | --- | --- | --- |
-| [Waveshare ESP32-S3-Touch-AMOLED-1.43](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.43) | 1 | The bare board with the round touchscreen, not the version in a case |
+| [Waveshare ESP32-S3-Touch-AMOLED-1.43](https://www.waveshare.com/esp32-s3-touch-amoled-1.43.htm?&aff_id=134369) | 1 | The bare board with the round touchscreen, not the version in a case. Our referral link, we may earn a little if you buy. [Technical page](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.43) |
 | Front, printed in white | 1 | `print/standard/front.stl` |
 | Back with star, printed in white and yellow | 1 | `back.stl` and `star.stl`, printed together. Choose [standard or deep](#two-backs) |
 | Screw M2 x 6 | 3 | Hold the case together. Flat under the head, head at most 4 wide and 2 high |
