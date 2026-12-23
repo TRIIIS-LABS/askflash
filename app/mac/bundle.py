@@ -150,7 +150,8 @@ class Device:
 
     def saved(self):
         buf = ctypes.create_string_buffer(2048)
-        return buf.raw[:lib.af_saved(self.vm, buf)]
+        size = lib.af_saved(self.vm, buf)
+        return buf.raw[:size]
 
     def image(self):
         import numpy as np
